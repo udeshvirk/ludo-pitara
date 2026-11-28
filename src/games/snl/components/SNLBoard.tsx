@@ -30,9 +30,7 @@ const SNLBoard: React.FC = () => {
   const snakes = useMemo(() => layout.filter(s => s.type === 'snake'),   [layout]);
   const ladders = useMemo(() => layout.filter(s => s.type === 'ladder'), [layout]);
   const ladderBases = useMemo(() => new Set(ladders.map(l => l.from)),  [ladders]);
-  const ladderTops  = useMemo(() => new Set(ladders.map(l => l.to)),    [ladders]);
   const snakeHeads  = useMemo(() => new Set(snakes.map(s => s.from)),   [snakes]);
-  const snakeTails  = useMemo(() => new Set(snakes.map(s => s.to)),     [snakes]);
 
   const slidingPlayer = sliding ? players.find(p => p.id === sliding.playerId) ?? null : null;
 
@@ -69,9 +67,7 @@ const SNLBoard: React.FC = () => {
       <SNLCells
         playerPositions={playerPositions}
         ladderBases={ladderBases}
-        ladderTops={ladderTops}
         snakeHeads={snakeHeads}
-        snakeTails={snakeTails}
       />
 
       <svg

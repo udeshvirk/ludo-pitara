@@ -186,11 +186,11 @@ derived. `getBoardPosition(color, pathIndex)` maps a token's
    - **Multiple selectable**: enter `gamePhase: 'selecting'` and
      populate `selectableTokenIds`.
 
-The page derives persistent, visible next-action instructions through
-   `turnGuidance.ts`. It distinguishes yard/path choices on a six, automatic
-   moves, bots, and turn transitions. Player pods show “Tap a coin” during
-   selection and enable dice only when a human can actually roll. Selectable
-   coin buttons carry steady outlines/arrows and support keyboard activation.
+   Next-action guidance lives in the player card footer (no separate bar):
+   “Tap dice”, “Tap a coin”, and after a six “Bring out or move” / “Bring a
+   coin out” (computed in `PlayerHalfRow.tsx`). Dice are enabled only when a
+   human can actually roll. Selectable coin buttons carry steady
+   outlines/arrows and support keyboard activation.
 
 3. **Token tap** — In 'selecting', the user taps one of their
    highlighted tokens. `selectToken(tokenId)` runs.

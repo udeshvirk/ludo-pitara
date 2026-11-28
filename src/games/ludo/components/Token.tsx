@@ -4,6 +4,7 @@ import type { PlayerColor } from '../types';
 import { PLAYER_COLORS } from '../constants';
 import { useLudoStore } from '../store';
 import Coin from '../../../components/ui/Coin';
+import StepHop from '../../../components/ui/StepHop';
 import { stackPlacement } from '../../../components/ui/stackPlacement';
 
 interface TokenProps {
@@ -21,6 +22,7 @@ interface TokenProps {
 
 const LudoTokenInner: React.FC<TokenProps> = ({ tokenId, color, isSelectable, stackIndex, stackSize, suppressClick = false }) => {
   const selectToken = useLudoStore(s => s.selectToken);
+  const walking = useLudoStore(s => s.movingTokenId === tokenId);
   const { sizePercent, leftPercent, topPercent } = stackPlacement(stackSize, stackIndex);
 
   return (
@@ -56,7 +58,7 @@ const LudoTokenInner: React.FC<TokenProps> = ({ tokenId, color, isSelectable, st
       transition={{ type: 'tween', ease: 'linear', duration: 0.09 }}
     >
       {isSelectable && <span className="ludo-coin-marker" aria-hidden="true">▼</span>}
-      <Coin color={PLAYER_COLORS[color].bg} active={isSelectable} />
+      <StepHop active={walking}><Coin color={PLAYER_COLORS[color].bg} active={isSelectable} /></StepHop>
     </motion.button>
   );
 };

@@ -44,14 +44,11 @@ const LadderShape: React.FC<LadderProps> = ({ from, to, cellPct, active }) => {
 
   return (
     <g className={active ? 'garden-ladder is-climbing' : 'garden-ladder'}>
-      <circle cx={a.x} cy={a.y} r="1.55" fill="#a6b48f" stroke="#67ac89" strokeWidth=".25" />
-      <circle cx={b.x} cy={b.y} r="1.55" fill="#cabb8e" stroke="#d8ac54" strokeWidth=".25" />
       <line x1={ax1} y1={ay1} x2={bx1} y2={by1} stroke="#8d591c" strokeWidth="1.1" strokeLinecap="round" />
       <line x1={ax2} y1={ay2} x2={bx2} y2={by2} stroke="#8d591c" strokeWidth="1.1" strokeLinecap="round" />
       <line x1={ax1 - .15} y1={ay1} x2={bx1 - .15} y2={by1} stroke="#d3a248" strokeWidth=".35" strokeLinecap="round" />
       <line x1={ax2 - .15} y1={ay2} x2={bx2 - .15} y2={by2} stroke="#d3a248" strokeWidth=".35" strokeLinecap="round" />
       {items}
-      <path d={`M ${a.x - .6} ${a.y + .5} L ${a.x} ${a.y - .4} L ${a.x + .6} ${a.y + .5}`} stroke="#37836c" strokeWidth=".3" fill="none" strokeLinecap="round" />
     </g>
   );
 };

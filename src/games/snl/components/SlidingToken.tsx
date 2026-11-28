@@ -69,8 +69,12 @@ const SlidingToken: React.FC<SlidingTokenProps> = ({ color, fromCell, toCell, ty
       transition={{ duration: reduced ? 0 : duration, ease: 'easeInOut' }}
     >
       <motion.div style={{ width: '100%', height: '100%' }}
-        animate={reduced ? {} : { scale: [1, 1.18, 1], rotate: type === 'snake' ? [0, -16, 16, 0] : [0, -8, 8, 0] }}
-        transition={{ duration }}><Coin color={color} /></motion.div>
+        animate={reduced ? {} : type === 'snake'
+          // Gulp: the coin is swallowed at the head, rides down the body
+          // small and shadowed, then pops back out at the tail.
+          ? { scale: [1, 0.5, 0.5, 1.2, 1], opacity: [1, 0.7, 0.7, 1, 1], rotate: [0, -20, 20, 0, 0] }
+          : { scale: [1, 1.18, 1], rotate: [0, -8, 8, 0] }}
+        transition={type === 'snake' ? { duration, times: [0, 0.14, 0.84, 0.93, 1] } : { duration }}><Coin color={color} /></motion.div>
     </motion.div>
     </>
   );

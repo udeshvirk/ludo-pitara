@@ -21,7 +21,9 @@ interface ConfettiPiece {
   rotate: number;
 }
 
-const CONFETTI_COLORS = ['#e53935', '#2e9d4f', '#f5b800', '#1e6fdb', '#ff8a3d', '#ffd966'];
+// The game's own player colours plus gold; the winner's colour is weighted
+// so roughly half of the confetti is theirs.
+const PALETTE_COLORS = ['var(--p-red)', 'var(--p-green)', 'var(--p-yellow)', 'var(--p-blue)', 'var(--gold-hi)'];
 
 const WinnerModal: React.FC<WinnerModalProps> = ({ isOpen, winnerName, winnerColor, stat, onPlayAgain, onGoHome }) => {
   const reduced = useReducedMotion();
@@ -42,7 +44,7 @@ const WinnerModal: React.FC<WinnerModalProps> = ({ isOpen, winnerName, winnerCol
     const pieces: ConfettiPiece[] = Array.from({ length: 60 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
-      color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+      color: Math.random() < 0.45 ? winnerColor : PALETTE_COLORS[Math.floor(Math.random() * PALETTE_COLORS.length)],
       delay: Math.random() * 1.4,
       duration: 2 + Math.random() * 2.5,
       size: 6 + Math.random() * 8,
@@ -55,7 +57,7 @@ const WinnerModal: React.FC<WinnerModalProps> = ({ isOpen, winnerName, winnerCol
     // Defer until the modal has mounted + entered.
     const t = setTimeout(() => playAgainRef.current?.focus(), 50);
     return () => clearTimeout(t);
-  }, [isOpen]);
+  }, [isOpen, winnerColor]);
 
   // Restore focus when the modal closes. Effect runs after the unmount
   // of the modal body — at that point the previously-focused element
@@ -120,7 +122,7 @@ const WinnerModal: React.FC<WinnerModalProps> = ({ isOpen, winnerName, winnerCol
               height: 120,
               borderRadius: '50%',
               border: '3px solid var(--gold)',
-              boxShadow: '0 0 40px rgba(245,184,0,0.7)',
+              boxShadow: '0 0 40px rgba(222, 179, 71,0.7)',
             }}
           />
 
@@ -171,7 +173,7 @@ const WinnerModal: React.FC<WinnerModalProps> = ({ isOpen, winnerName, winnerCol
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: 48,
-                boxShadow: '0 0 40px rgba(245,184,0,0.55), inset 0 -8px 16px rgba(0,0,0,0.25)',
+                boxShadow: '0 0 40px rgba(222, 179, 71,0.55), inset 0 -8px 16px rgba(0,0,0,0.25)',
               }}
             >🏆</motion.div>
 

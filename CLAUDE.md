@@ -31,6 +31,7 @@ npm run build              # tsc -b && vite build → dist/  (the pre-push gate)
 npm test                   # vitest run (full suite, ~300 ms)
 npm run test:watch         # vitest watch
 npm test -- src/lib/persist.test.ts   # run a single test file
+npm test -- -t "partial name"         # run tests matching a name
 npm run lint               # eslint .
 npm run preview            # serve dist/
 ```
@@ -66,8 +67,13 @@ before making non-trivial changes. Highlights worth knowing up front:
   (Zustand + chained-timeout animation), `types.ts`, `constants.ts`,
   `timing.ts`, `components/`. Ludo's rules are pure functions in
   `moves.ts` (move outcome, captures, game-over) and `cpu.ts`
-  (`pickCpuToken`), which is where the unit tests live; keep new rule
-  logic there rather than in the store. Route pages are in `src/pages/`.
+  (`pickCpuToken`); keep new rule logic in pure modules rather than the store.
+  SNL's board layout comes from `snl/generator.ts`, which picks each
+  snake/ladder from fixed inclusive cell ranges — preserve that
+  range-based placement when changing board art. Tests are colocated
+  `*.test.ts` files run by Vitest in the `node` environment (no jsdom),
+  so only pure modules are unit-tested; verify UI/animation changes in
+  the browser. Route pages are in `src/pages/` (routes in `App.tsx`).
 - **Dice mode** (`/dice`, `src/pages/DiceGame.tsx`) is a standalone
   tap-to-roll die with local component state only — no store, no
   `useFlow`, no persistence. `GameId` in `useFlow` is still just
@@ -107,7 +113,9 @@ before making non-trivial changes. Highlights worth knowing up front:
 - **Three animation layers** — cell walk, snake/ladder slide (SNL),
   capture-arc flight (Ludo). Each uses `layoutId` / `keyframes`
   differently and is tuned to feel right; consolidating risks
-  regressing the feel.
+  regressing the feel. Capture/safe/home/snake/ladder flourishes go
+  through `src/lib/gameMoments.ts`, a presentation-only store that is
+  never persisted or used to advance gameplay.
 - **Stats**: `src/lib/stats.ts` — single localStorage blob with
   per-game `byPlayer` maps and a capped `recent` list. The shared
   `useRecordOnFinish` hook handles the once-per-game dedupe.

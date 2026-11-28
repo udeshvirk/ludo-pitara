@@ -161,7 +161,7 @@ const Row: React.FC<RowProps> = ({ header, rank, name, games, wins, rate }) => {
     return (
       <div style={{
         ...baseStyle,
-        fontSize: 10,
+        fontSize: 11,
         fontWeight: 700,
         letterSpacing: 1.2,
         textTransform: 'uppercase',
@@ -179,8 +179,8 @@ const Row: React.FC<RowProps> = ({ header, rank, name, games, wins, rate }) => {
   return (
     <div style={{
       ...baseStyle,
-      background: rank === 1 ? 'rgba(245, 184, 0, 0.12)' : 'rgba(255,255,255,0.04)',
-      border: `1px solid ${rank === 1 ? 'rgba(245, 184, 0, 0.35)' : 'rgba(255,255,255,0.08)'}`,
+      background: rank === 1 ? 'rgba(222, 179, 71, 0.12)' : 'rgba(255,255,255,0.04)',
+      border: `1px solid ${rank === 1 ? 'rgba(222, 179, 71, 0.35)' : 'rgba(255,255,255,0.08)'}`,
     }}>
       <span style={{ color: rank === 1 ? 'var(--gold)' : 'var(--ink-dim)', fontWeight: 700 }}>{rank}</span>
       <span style={{ color: 'var(--ink)', fontWeight: 600, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{name}</span>

@@ -9,9 +9,11 @@ interface HeaderProps {
   subtitle?: string;
   onBack?: (() => void) | null;
   action?: React.ReactNode;
+  // Replaces the back button in the left slot (e.g. a help button on a root screen).
+  leading?: React.ReactNode;
 }
 
-const Header: React.FC<HeaderProps> = ({ title, subtitle, onBack, action }) => {
+const Header: React.FC<HeaderProps> = ({ title, subtitle, onBack, action, leading }) => {
   const navigate = useNavigate();
   const showBack = onBack !== null; // explicit null hides it
   const handleBack = () => {
@@ -36,7 +38,7 @@ const Header: React.FC<HeaderProps> = ({ title, subtitle, onBack, action }) => {
           title stays centred, but never shrink below their content —
           the action slot can hold more than one button. */}
       <div style={{ flex: '1 1 0', display: 'flex', justifyContent: 'flex-start' }}>
-      <motion.button
+      {leading ?? <motion.button
         whileTap={{ scale: 0.92 }}
         onClick={showBack ? handleBack : undefined}
         aria-label={showBack ? 'Back' : undefined}
@@ -59,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({ title, subtitle, onBack, action }) => {
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
           <path d="M9 1L3 7l6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-      </motion.button>
+      </motion.button>}
       </div>
       <div style={{ textAlign: 'center', flex: '0 1 auto', minWidth: 0, padding: '0 8px' }}>
         <div

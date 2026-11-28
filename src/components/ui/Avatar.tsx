@@ -54,7 +54,7 @@ const Avatar: React.FC<AvatarProps> = ({
           ? `conic-gradient(from 0deg, var(--gold), var(--gold-hi), var(--gold), var(--gold-deep), var(--gold))`
           : 'transparent',
         boxShadow: active
-          ? '0 0 0 2px var(--gold-hi), 0 0 18px rgba(245, 184, 0, 0.55)'
+          ? '0 0 0 2px var(--gold-hi), 0 0 18px rgba(222, 179, 71, 0.55)'
           : 'none',
         flexShrink: 0,
         ...style,

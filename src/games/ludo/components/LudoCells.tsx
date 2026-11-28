@@ -84,7 +84,7 @@ const LudoCells: React.FC<LudoCellsProps> = ({
         // Star-only safe cells get a faint gold tint so the cell stays
         // identifiable as "safe" even when a token sits on it and covers
         // the star glyph.
-        if (showStar) bg = 'rgba(245, 184, 0, 0.16)';
+        if (showStar) bg = 'rgba(222, 179, 71, 0.16)';
 
         const residents = tokens.filter(t => !t.isMoving);
         const walkers = tokens.filter(t => t.isMoving);

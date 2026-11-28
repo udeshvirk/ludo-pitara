@@ -28,6 +28,8 @@ export const SnakeHead: React.FC<SnakeProps> = ({ from, to, cellPct, awake, swee
   const [coat, edge] = coats[from >= 98 ? 2 : from % coats.length];
   const { a, angDeg } = snakeGeometry(from, to, cellPct, sweeping);
   return <g transform={`translate(${a.x} ${a.y}) rotate(${angDeg - 90})`} className={awake ? 'garden-snake is-awake' : 'garden-snake'}>
+    {/* Inner group so the gulp's CSS transform doesn't replace the positioning transform above. */}
+    <g className="snake-gulp">
     <path d="M0-2.7C1.2-2.5 2.8-1.1 2.45.6L1.1 2.1H-1.1L-2.45.6C-2.8-1.1-1.2-2.5 0-2.7Z" fill={coat} stroke={edge} strokeWidth=".25" />
     <path d="M0-2.7V-3.3M0-3.3-.4-3.7M0-3.3.4-3.7" stroke="#ad3e4a" strokeWidth=".18" strokeLinecap="round" />
     <path d="M0-1.6.5-.3 0 .7-.5-.3Z" fill={edge} opacity=".6" />
@@ -37,5 +39,6 @@ export const SnakeHead: React.FC<SnakeProps> = ({ from, to, cellPct, awake, swee
       <path d="M-1.4-.65V-.05M1.4-.65V-.05" stroke="#151b1a" strokeWidth=".23" />
     </g>
     <path d="M-1.5 1.1-.8 1.5M1.5 1.1.8 1.5" stroke="#dbd0a9" strokeWidth=".16" strokeLinecap="round" />
+    </g>
   </g>;
 };

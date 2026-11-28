@@ -57,7 +57,11 @@ const GameSelect: React.FC = () => {
     <PhoneShell contentMaxWidth={520}>
       <Header
         title="Choose your game"
-        onBack={() => navigate('/')}
+        leading={
+          <IconButton ariaLabel="How to play" onClick={() => navigate('/how-to-play')}>
+            <HelpIcon />
+          </IconButton>
+        }
         action={
           <div style={{ display: 'flex', gap: 8 }}>
             <IconButton ariaLabel="Stats" onClick={() => navigate('/stats')}>
@@ -70,11 +74,7 @@ const GameSelect: React.FC = () => {
         }
       />
       <div style={{ flex: 1, padding: '8px 22px 28px', display: 'flex', flexDirection: 'column', gap: 18, overflow: 'auto' }}>
-        <div className="game-library-intro">
-          <span className="eyebrow">THE TABLE IS YOURS</span>
-          <h1>Your next<br /><em>great game.</em></h1>
-          <p>Gather your players. Let fate take a turn.</p>
-        </div>
+        <p className="game-library-tagline">Gather your players. Let fate take a turn.</p>
         <ul aria-label="Available games" style={{ display: 'flex', flexDirection: 'column', gap: 18, listStyle: 'none', padding: 0, margin: 0 }}>
         {games.map((g, i) => {
           // savedTick re-evaluates the chip after a dismiss.
@@ -119,23 +119,7 @@ const GameSelect: React.FC = () => {
           </motion.li>
         </ul>
 
-        <div style={{ marginTop: 8, display: 'flex', justifyContent: 'center', gap: 10, flexWrap: 'wrap' }}>
-          <button
-            onClick={() => navigate('/how-to-play')}
-            style={{
-              padding: '8px 18px',
-              borderRadius: 999,
-              background: 'transparent',
-              border: '1px solid rgba(255,255,255,0.12)',
-              color: 'var(--ink-dim)',
-              fontFamily: 'var(--font-ui)',
-              fontWeight: 700,
-              fontSize: 12,
-              letterSpacing: 1.2,
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-            }}
-          >How to play</button>
+        <div style={{ display: 'flex', justifyContent: 'center' }}>
           <InstallPrompt />
         </div>
       </div>
@@ -238,6 +222,14 @@ const BarChartIcon: React.FC = () => (
     <line x1="6" y1="20" x2="6" y2="12" />
     <line x1="12" y1="20" x2="12" y2="4" />
     <line x1="18" y1="20" x2="18" y2="8" />
+  </svg>
+);
+
+const HelpIcon: React.FC = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
   </svg>
 );
 

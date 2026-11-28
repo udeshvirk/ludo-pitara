@@ -17,9 +17,31 @@ Ludo Pitara. This is repository-level context for all coding agents;
 - No floating commentary bubbles for snake bites, ladders, safe squares, etc.
   Movement effects and brief capture/home celebrations are fine. This does not
   prohibit functional dialogs such as exit confirmation or token selection.
-- Player cards now contain a name strip, avatar, turn-status label, and dice
-  tray. Earlier subtle restyles were not noticeable enough to the user.
-- Keep the smaller SNL anchor-number circles and ladder endpoint rings.
+- Player cards contain a name strip, avatar + dice tray, and a full-width
+  turn-status footer. Earlier subtle restyles were not noticeable enough.
+- Turn clarity (user: whose turn was unclear in both games): the active card's
+  glow pulses continuously and a bouncing chevron in the player's colour sits
+  beside it, pointing at the card (restored from the older design at the
+  user's suggestion).
+- Coins all use one diamond emblem (user: "keep one for all"); the per-colour
+  heart/leaf/star/diamond set was dropped. Star avoided (safe squares use stars).
+- Nov 2026 review pass: 11px minimum UI text (on-board stack badge excepted).
+  The active player is highlighted in their own colour (card glow, footer,
+  Ludo instruction strip accent), not shared gold, so yellow's turn reads
+  clearly. Active cards lift slightly; a human's die wiggles when a roll is
+  available and again every 4s while waiting (off under reduced motion).
+- Game select: header holds How to play (left), Stats and Settings (right);
+  no back button. The big intro was cut to a one-line tagline so all three
+  games fit on screen with both Continue strips showing.
+- Colours: confetti uses the player palette, about half in the winner's colour;
+  the old bright gold `rgb(245,184,0)` was replaced with palette `--gold`.
+- Portrait-phone game boards are limited by screen width, so the empty space
+  above and below the player rows on tall phones cannot be used to grow the board.
+- SNL number circles only where a move starts (snake head red, ladder base
+  green); snake tails and ladder tops use plain number labels (user choice,
+  Nov 2026). Ladder endpoint rings and the ladder-base arrow were removed.
+  Square 1 shows "1" plus a centred green flag (no "START" text), mirroring
+  the crown on 100.
 - Dice lift, tumble, land, and bounce, ending on the correct face even when
   rolling the same value twice. Keyboard interaction and reduced motion matter.
 
@@ -27,15 +49,16 @@ Ludo Pitara. This is repository-level context for all coding agents;
 
 - User feedback: beginners cannot tell what to do after rolling a six or when
   Ludo is waiting for coin selection. Keep the next action visibly explicit.
-- Ludo now has a persistent instruction strip, phase-specific player-card text,
-  and steady outlines/arrows on selectable coins. Six instructions distinguish
-  yard entry from moving a coin already on the path; automatic/bot moves say to wait.
+- The Ludo instruction strip above the board was REMOVED at the user's request
+  (Nov 2026; not a fan of it), along with its Settings toggle and turnGuidance.ts.
+  Guidance now lives in the card footer: "Tap dice", "Tap a coin", and after a
+  six "Bring out or move" / "Bring a coin out". Selectable coins keep their
+  steady outlines/arrows. Do not re-add a separate instruction bar.
 - Sound feedback calls for subtler effects. The shared audio output is reduced,
   capture uses triangle harmonics, and move/tap envelopes have soft attacks.
 - Guidance checked locally at 320×568, 390×844, 430×932, 768×1024, 844×390,
   including keyboard selection and reduced motion. Device listening remains unverified.
-  Instructions default on and can be hidden through Settings → Ludo instructions;
-  the preference persists. Coin markers and accessible announcements remain available.
+  Coin markers and accessible announcements (LiveRegion) remain available.
 
 ## Snakes & Ladders: final placement decision
 
@@ -64,6 +87,12 @@ placement logic with the new looks**. That is the current implementation in
   Test phone portrait, landscape, tablet portrait, and all four player cards.
 - Checked viewport sizes: 320×568, 390×844, 430×932, 768×1024, 844×390.
   These are browser viewport checks, not a claim of physical iPhone/iPad testing.
+- Kid-delight motion (Nov 2026): walking coins hop once per cell via
+  `components/ui/StepHop.tsx` (inner element only, 90ms, so the matched walk
+  tween is untouched); rolling a 6 pops the die and bursts gold sparks
+  (`.six-burst` in Pod); a snake lunges at the coin (`.snake-gulp`) and the
+  coin rides down the body at half size, popping out at the tail. All are
+  off under reduced motion.
 - Walk steps/tweens remain matched at 90ms. Dice animation is 780ms and game
   stores settle rolls at 800ms. SNL `slideDurationMs` is shared between rendering
   and store completion: ladders 550ms, short snakes 850ms, falls ≥45 cells 1450ms.
@@ -114,8 +143,10 @@ placement logic with the new looks**. That is the current implementation in
   alone do not refresh them. After significant visual changes, refresh all four
   `public/screenshots/` PNGs (585×1266), run `node scripts/gen-og.mjs`, and inspect
   the resulting 1200×630 card before publishing.
-- Current refreshed share image: `public/og-image-f053263353.png`, captured
-  from the square-board build with the original SNL placement logic.
+- Current share image: `public/og-image-0e17afe504.png` (28 Nov 2026), from
+  screenshots captured headless at 390×844 @1.5x with four human players
+  (Mia/Leo/Ari/Zoe), auto-played to a mid-game state. install.png was not
+  recaptured in that refresh.
 - The social-card generator versions the image URL by content hash and updates
   Open Graph/Twitter metadata. Keep `og-image*.png` and screenshots out of PWA
   precache. Existing chat messages may retain third-party cached previews;

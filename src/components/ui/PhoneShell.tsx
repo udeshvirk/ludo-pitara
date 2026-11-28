@@ -66,7 +66,6 @@ const PhoneShell: React.FC<PhoneShellProps> = ({
           animationDelay: `${-i * 1.7}s`, animationDuration: `${7 + i % 4}s`,
         }} />)}
       </div>
-      <div className="storybook-cloud cloud-one" aria-hidden="true" /><div className="storybook-cloud cloud-two" aria-hidden="true" />
       {inner}
     </div>
   );

@@ -413,14 +413,14 @@ const PlayerRow: React.FC<PlayerRowProps> = ({
             tone={isCPU ? 'saffron' : 'default'}
             onClick={onToggleCpu}
             ariaLabel={isCPU ? 'Bot player' : 'Human player'}
-            style={{ fontSize: 10, letterSpacing: 1.4, textTransform: 'uppercase', fontWeight: 800, padding: '6px 10px' }}
+            style={{ fontSize: 11, letterSpacing: 1.4, textTransform: 'uppercase', fontWeight: 800, padding: '6px 10px' }}
           >
             {isCPU ? 'Bot' : 'Human'}
           </Chip>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingLeft: 56 }}>
-          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: 'var(--ink-faint)' }}>
+          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 11, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: 'var(--ink-faint)' }}>
             Color
           </span>
           {LUDO_COLORS.map(c => {
@@ -560,14 +560,14 @@ const TeamRow: React.FC<TeamRowProps> = ({
             tone={isCPU ? 'saffron' : 'default'}
             onClick={onToggleCpu}
             ariaLabel={isCPU ? 'Bot player' : 'Human player'}
-            style={{ fontSize: 10, letterSpacing: 1.4, textTransform: 'uppercase', fontWeight: 800, padding: '6px 10px' }}
+            style={{ fontSize: 11, letterSpacing: 1.4, textTransform: 'uppercase', fontWeight: 800, padding: '6px 10px' }}
           >
             {isCPU ? 'Bot' : 'Human'}
           </Chip>
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 8, paddingLeft: 56 }}>
-          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: 'var(--ink-faint)' }}>
+          <span style={{ fontFamily: 'var(--font-ui)', fontSize: 11, fontWeight: 700, letterSpacing: 1.2, textTransform: 'uppercase', color: 'var(--ink-faint)' }}>
             Plays
           </span>
           {colors.map(c => (

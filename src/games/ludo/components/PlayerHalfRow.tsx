@@ -24,6 +24,7 @@ const PlayerHalfRow: React.FC<PlayerHalfRowProps> = ({ slots, compact = false, a
   const isRolling = useLudoStore(s => s.isRolling);
   const gamePhase = useLudoStore(s => s.gamePhase);
   const rollDice = useLudoStore(s => s.rollDice);
+  const selectableTokenIds = useLudoStore(s => s.selectableTokenIds);
 
   // Single-slot rows (side rails) center the pod; two-slot rows pin the
   // pods to the row's two outer edges so each pod sits beside its
@@ -56,6 +57,12 @@ const PlayerHalfRow: React.FC<PlayerHalfRowProps> = ({ slots, compact = false, a
           player.team === currentPlayer.team;
         const isCurrentSeat = idx === currentPlayerIndex;
         const isActive = (isCurrentSeat || sameTeam) && gamePhase !== 'finished';
+        // After a six, say whether the choice is leaving the yard, moving on
+        // the path, or either — the step beginners most often get stuck on.
+        const choices = players.flatMap(p => p.tokens).filter(t => selectableTokenIds.includes(t.id));
+        const yardChoice = choices.some(t => t.state === 'yard');
+        const pathChoice = choices.some(t => t.state !== 'yard');
+        const selectHint = diceValue === 6 && yardChoice ? (pathChoice ? 'Bring out or move' : 'Bring a coin out') : 'Tap a coin';
         // The active seat owns the live dice. Teammate pods MIRROR the
         // roll (same value, same tumble) so it visually reads as one
         // shared team dice no matter which pod was tapped.
@@ -91,7 +98,7 @@ const PlayerHalfRow: React.FC<PlayerHalfRowProps> = ({ slots, compact = false, a
               lastRoll={player.lastRoll}
               onRoll={rollDice}
               canRoll={gamePhase === 'rolling' && showsLiveDice && !isRolling && diceValue === null && !currentPlayer?.isCPU}
-              statusText={isActive ? isRolling ? 'Rolling' : currentPlayer?.isCPU ? 'Bot turn' : gamePhase === 'selecting' ? 'Tap a coin' : gamePhase === 'moving' ? 'Moving' : diceValue === null ? 'Tap dice' : 'Please wait' : 'Waiting'}
+              statusText={isActive ? isRolling ? 'Rolling' : currentPlayer?.isCPU ? 'Bot turn' : gamePhase === 'selecting' ? selectHint : gamePhase === 'moving' ? 'Moving' : diceValue === null ? 'Tap dice' : 'Please wait' : 'Waiting'}
               compact={compact}
               isBot={!!player.isCPU}
               arrowSide={podArrowSide}

@@ -5,6 +5,7 @@ import type { SNLPlayer } from '../types';
 import Coin from '../../../components/ui/Coin';
 import { stackPlacement } from '../../../components/ui/stackPlacement';
 import StackCountBadge from '../../../components/ui/StackCountBadge';
+import StepHop from '../../../components/ui/StepHop';
 import { SNL_TOKEN_SCALE } from './snlChrome';
 
 interface CellOccupant { player: SNLPlayer; isMoving: boolean }
@@ -13,13 +14,11 @@ interface SNLCellsProps {
   // Cell-number → occupants on that cell.
   playerPositions: Map<number, CellOccupant[]>;
   ladderBases: Set<number>;
-  ladderTops: Set<number>;
   snakeHeads: Set<number>;
-  snakeTails: Set<number>;
 }
 
 const SNLCells: React.FC<SNLCellsProps> = ({
-  playerPositions, ladderBases, ladderTops, snakeHeads, snakeTails,
+  playerPositions, ladderBases, snakeHeads,
 }) => (
   <div
     style={{
@@ -40,26 +39,18 @@ const SNLCells: React.FC<SNLCellsProps> = ({
       const residents = occupants.filter(o => !o.isMoving);
       const walkers = occupants.filter(o => o.isMoving);
 
-      // Number-badge styling per the user's spec — the cell number
-      // itself sits inside a coloured circle when the cell is a
-      // snake/ladder anchor:
-      //   snake head  → solid red,    snake tail → white (red ring)
-      //   ladder base → solid green,  ladder top → white (green ring)
-      const isSnakeHead  = snakeHeads.has(cellNum);
-      const isSnakeTail  = snakeTails.has(cellNum);
-      const isLadderBase = ladderBases.has(cellNum);
-      const isLadderTop  = ladderTops.has(cellNum);
+      // Only the cells where a move starts get a coloured number circle:
+      // snake head → red, ladder base → green. Snake tails and ladder tops
+      // keep the plain number label so the board stays uncluttered.
       let badgeBg: string | null = null;
-      let badgeBorder: string | null = null;
+      const badgeBorder: string | null = null;
       let badgeText = '#34483d';
-      if (isSnakeHead)        { badgeBg = '#9d3447'; badgeText = '#fff'; }
-      else if (isLadderBase)  { badgeBg = '#326b4d'; badgeText = '#fff'; }
-      else if (isSnakeTail)   { badgeBg = '#eddfbc';  badgeBorder = '#9d3447';  badgeText = 'rgba(154, 26, 24, 0.9)'; }
-      else if (isLadderTop)   { badgeBg = '#eddfbc';  badgeBorder = '#326b4d';  badgeText = 'rgba(24, 92, 44, 0.9)'; }
+      if (snakeHeads.has(cellNum))       { badgeBg = '#9d3447'; badgeText = '#fff'; }
+      else if (ladderBases.has(cellNum)) { badgeBg = '#326b4d'; badgeText = '#fff'; }
 
       const isAnchor = badgeBg !== null;
-      const isLabel = cellNum === 1 || cellNum === 100;
-      const labelText = cellNum === 1 ? 'Start' : cellNum === 100 ? '100' : String(cellNum);
+      const isLabel = cellNum === 100;
+      const labelText = String(cellNum);
 
       return (
         <div
@@ -106,7 +97,7 @@ const SNLCells: React.FC<SNLCellsProps> = ({
                 left: 5,
                 fontSize: isLabel ? 'clamp(7px, 1.7vmin, 11px)' : 'clamp(8px, 1.9vmin, 12px)',
                 fontWeight: isLabel ? 800 : 700,
-                color: cellNum === 100 ? 'var(--gold-deep)' : cellNum === 1 ? 'var(--snake)' : '#34483d',
+                color: cellNum === 100 ? 'var(--gold-deep)' : '#34483d',
                 fontFamily: 'var(--font-ui)',
                 letterSpacing: isLabel ? 0.6 : 0,
                 textTransform: 'uppercase',
@@ -120,6 +111,7 @@ const SNLCells: React.FC<SNLCellsProps> = ({
             </span>
           )}
           {cellNum === 100 && <span className="garden-crown" aria-hidden="true">♛</span>}
+          {cellNum === 1 && <span className="garden-flag" aria-hidden="true">⚑</span>}
           <div style={{ position: 'absolute', inset: 0, zIndex: 4 }}>
             {/* Residents: stack-layout off their own count so a
                 pass-through walker never resizes them. */}
@@ -165,7 +157,7 @@ const SNLCells: React.FC<SNLCellsProps> = ({
                   }}
                   transition={{ type: 'tween', ease: 'linear', duration: 0.09 }}
                 >
-                  <Coin color={p.color} />
+                  <StepHop active><Coin color={p.color} /></StepHop>
                 </motion.div>
               );
             })}

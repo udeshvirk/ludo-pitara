@@ -26,3 +26,15 @@ for (const { out, size } of targets) {
   await writeFile(resolve(root, out), png);
   console.log(`wrote ${out}`);
 }
+
+// Maskable icon for Android (adaptive icons crop it to a circle, squircle,
+// etc.): square full-bleed background, artwork shrunk into the 80% safe zone.
+const BG = '<rect width="512" height="512" rx="112" ry="112" fill="url(#bg)"/>';
+const text = svg.toString();
+if (!text.includes(BG)) throw new Error('favicon.svg background rect changed; update gen-icons.mjs');
+const maskable = text
+  .replace(BG, '<rect width="512" height="512" fill="url(#bg)"/><g transform="translate(256 256) scale(0.78) translate(-256 -256)">')
+  .replace('</svg>', '</g></svg>');
+await sharp(Buffer.from(maskable), { density: 384 }).resize(512, 512).png()
+  .toFile(resolve(root, 'public/pwa-maskable-512x512.png'));
+console.log('wrote public/pwa-maskable-512x512.png');

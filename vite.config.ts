@@ -14,14 +14,18 @@ export default defineConfig(({ mode }) => ({
     VitePWA({
       disable: mode === 'itch',
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
       manifest: {
+        // Stable identity for installs and the Android (TWA) app.
+        id: '/',
         name: 'Ludo Pitara',
         short_name: 'Ludo Pitara',
         description: 'Free Ludo, Snakes & Ladders and Dice. No ads, plays offline.',
         start_url: '/',
         scope: '/',
         display: 'standalone',
+        lang: 'en',
+        categories: ['games', 'entertainment'],
         // Allow installed PWAs to rotate freely — wide layout handles
         // landscape on iPad, tablet/phone layouts handle portrait.
         orientation: 'any',
@@ -47,7 +51,7 @@ export default defineConfig(({ mode }) => ({
             purpose: 'any',
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'pwa-maskable-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
@@ -57,7 +61,9 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
         // Marketing images aren't needed to play offline.
-        globIgnores: ['og-image*.png', 'screenshots/**'],
+        globIgnores: ['og-image*.png', 'screenshots/**', 'privacy.html'],
+        // Real pages outside the app: never answer them with the app shell.
+        navigateFallbackDenylist: [/^\/privacy\.html/, /^\/\.well-known\//],
       },
     }),
   ],

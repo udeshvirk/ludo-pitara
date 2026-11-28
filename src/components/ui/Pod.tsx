@@ -17,6 +17,9 @@ interface PodProps {
   compact?: boolean;
   isBot?: boolean;
   arrowSide?: 'left' | 'right';
+  // The player must pick a coin, not roll: the card stops pointing at its
+  // die (no arrow, no pulse) so the bouncing coins on the board lead.
+  awaitingCoin?: boolean;
 }
 
 // Wiggle the die when a human's roll becomes available, then nudge again
@@ -28,7 +31,7 @@ const WIGGLE = { rotate: [0, -14, 11, -7, 3, 0], transition: { duration: 0.55, e
 // A player identity strip sits above a dedicated dice tray, with the turn
 // status in a full-width footer. Names and status stay inside the card.
 export default function Pod({ color, label, name, isActive, isRolling, diceValue,
-  lastRoll = null, onRoll, canRoll, statusText, compact = false, isBot = false, arrowSide = 'right' }: PodProps) {
+  lastRoll = null, onRoll, canRoll, statusText, compact = false, isBot = false, arrowSide = 'right', awaitingCoin = false }: PodProps) {
   const status = statusText ?? (isActive ? (isRolling ? 'Rolling' : canRoll ? (isBot ? 'Bot turn' : 'Roll dice') : 'Your move') : 'Waiting');
   const reduced = useReducedMotion();
   const wiggle = useAnimationControls();
@@ -56,7 +59,7 @@ export default function Pod({ color, label, name, isActive, isRolling, diceValue
 
   return (
     <div className="player-pod-wrap" style={{ flexDirection: arrowSide === 'left' ? 'row-reverse' : 'row' }}>
-    <motion.div className={`player-pod ${compact ? 'player-pod-compact' : ''} ${isActive ? 'player-pod-active' : ''}`}
+    <motion.div className={`player-pod ${compact ? 'player-pod-compact' : ''} ${isActive ? 'player-pod-active' : ''} ${awaitingCoin ? 'player-pod-choosing' : ''}`}
       aria-current={isActive ? 'true' : undefined} style={{ '--player-color': color } as CSSProperties}
       animate={reduced ? undefined : { y: isActive ? -3 : 0, scale: isActive ? 1.03 : 1 }}
       transition={{ type: 'spring', stiffness: 420, damping: 24 }}>
@@ -78,7 +81,7 @@ export default function Pod({ color, label, name, isActive, isRolling, diceValue
       </div>
       <div className="player-pod-status">{status}</div>
     </motion.div>
-    <TurnArrow show={isActive} side={arrowSide} color={color} reduced={!!reduced} />
+    <TurnArrow show={isActive && !awaitingCoin} side={arrowSide} color={color} reduced={!!reduced} />
     </div>
   );
 }

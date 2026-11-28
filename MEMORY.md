@@ -23,6 +23,10 @@ Ludo Pitara. This is repository-level context for all coding agents;
   glow pulses continuously and a bouncing chevron in the player's colour sits
   beside it, pointing at the card (restored from the older design at the
   user's suggestion).
+- While a human must CHOOSE a coin (Ludo 'selecting'), the card goes quiet: no
+  arrow, no pulse (still highlighted), bold footer "Tap a coin" / "Bring out or
+  move"; the selectable coins and their ▼ markers bob instead. User found the
+  arrow during selection made players think they had to roll again.
 - Coins all use one diamond emblem (user: "keep one for all"); the per-colour
   heart/leaf/star/diamond set was dropped. Star avoided (safe squares use stars).
 - Nov 2026 review pass: 11px minimum UI text (on-board stack badge excepted).

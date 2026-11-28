@@ -102,6 +102,7 @@ const PlayerHalfRow: React.FC<PlayerHalfRowProps> = ({ slots, compact = false, a
               compact={compact}
               isBot={!!player.isCPU}
               arrowSide={podArrowSide}
+              awaitingCoin={isActive && gamePhase === 'selecting' && !currentPlayer?.isCPU}
             />
           </div>
         );

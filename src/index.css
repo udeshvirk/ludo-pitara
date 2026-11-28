@@ -313,7 +313,17 @@ button:focus-visible, a:focus-visible { outline: 3px solid #ffe18c; outline-offs
 
 .ludo-coin-choice { border-radius: 50%; outline: 2px solid #fff2ba; outline-offset: 1px; box-shadow: 0 0 0 4px #37291d; }
 .ludo-coin-choice:focus-visible { outline: 3px solid white; outline-offset: 3px; }
-.ludo-coin-marker { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); color: #fff2ba; font-size: 12px; line-height: 12px; text-shadow: 0 1px 2px #000, 1px 0 2px #000; pointer-events: none; }
+.ludo-coin-marker { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); color: #fff2ba; font-size: 14px; line-height: 14px; text-shadow: 0 1px 2px #000, 1px 0 2px #000; pointer-events: none; animation: coin-marker-bounce 0.8s ease-in-out infinite; }
+/* Coins the player can pick bob on the board, so "choose a coin" is the
+   obvious next step (the card goes quiet meanwhile). Targets the Coin
+   itself, inside the walk-hop wrapper, so the walk transforms are untouched. */
+.ludo-coin-choice > div > div { animation: coin-bob 0.8s ease-in-out infinite; }
+@keyframes coin-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16%); } }
+@keyframes coin-marker-bounce { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, -4px); } }
+/* Choosing a coin: keep the card highlighted but still, and flag the footer. */
+.player-pod-active.player-pod-choosing { animation: none; }
+.player-pod-choosing .player-pod-status { color: #fff; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .ludo-coin-marker, .ludo-coin-choice > div > div { animation: none; } }
 
 /* SNL portrait phones: compact cards let the full-width board dominate.
    Keep the 40px die and its tray padding for comfortable tapping. */

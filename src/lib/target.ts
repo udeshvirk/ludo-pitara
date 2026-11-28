@@ -4,4 +4,4 @@
 export const IS_ITCH = import.meta.env.MODE === 'itch';
 
 // The installable app lives on the main site; itch players are sent there.
-export const SITE_URL = 'https://udeshvirk.github.io/ludo-pitara/';
+export const SITE_URL = 'https://ludopitara.starquill.org/';

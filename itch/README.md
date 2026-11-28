@@ -63,7 +63,7 @@ node scripts/gen-itch-cover.mjs  # → itch/cover.png, after refreshing public/s
 >   in Snakes & Ladders skip needing a 1 to start.
 >
 > **Want it on your phone's home screen?** Tap **Get the app** in the game
-> (or visit udeshvirk.github.io/ludo-pitara) to install it like an app.
+> (or visit ludopitara.starquill.org) to install it like an app.
 > It works offline.
 >
 > Open source (MIT): github.com/udeshvirk/ludo-pitara

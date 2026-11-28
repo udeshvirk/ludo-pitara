@@ -1,6 +1,7 @@
 name: CI
 
-# Push to main → build, test, deploy. PRs → build + test only (no deploy).
+# Push to main → lint, test, build, then deploy the old-address redirect to
+# GitHub Pages. PRs → lint, test, build only. Cloudflare Pages deploys the game.
 on:
   push:
     branches: [main]
@@ -58,11 +59,18 @@ jobs:
             echo "should-deploy=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # The game itself is built and served by Cloudflare Pages
+      # (ludopitara.starquill.org). GitHub Pages only serves the redirect
+      # from the old udeshvirk.github.io/ludo-pitara address.
+      - name: Build redirect for the old address
+        if: steps.gate.outputs.should-deploy == 'true'
+        run: node scripts/build-redirect.mjs
+
       - name: Upload Pages artifact
         if: steps.gate.outputs.should-deploy == 'true'
         uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: dist-redirect
 
   deploy:
     needs: build-and-test

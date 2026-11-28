@@ -27,7 +27,7 @@ const bg = Buffer.from(`
     <text x="72" y="410">✓ Plays offline</text>
     <text x="72" y="460">✓ No sign-up</text>
   </g>
-  <text x="72" y="555" font-family="Helvetica, Arial" font-size="24" fill="rgba(255,248,231,0.6)">udeshvirk.github.io/ludo-pitara</text>
+  <text x="72" y="555" font-family="Helvetica, Arial" font-size="24" fill="rgba(255,248,231,0.6)">ludopitara.starquill.org</text>
 </svg>`);
 
 // Phone-shaped crops of the screenshots with a gold rim.
@@ -61,7 +61,7 @@ const digest = buffer => createHash('sha256').update(buffer).digest('hex').slice
 const versionedName = `og-image-${digest(card)}.png`;
 await writeFile(resolve(root, 'public/og-image.png'), card);
 await writeFile(resolve(root, 'public', versionedName), card);
-const imageUrl = `https://udeshvirk.github.io/ludo-pitara/${versionedName}`;
+const imageUrl = `https://ludopitara.starquill.org/${versionedName}`;
 const htmlPath = resolve(root, 'index.html');
 let html = await readFile(htmlPath, 'utf8');
 html = html.replace(/(<meta property="og:image" content=")[^"]+("\s*\/>)/, `$1${imageUrl}$2`);

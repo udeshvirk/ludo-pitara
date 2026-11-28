@@ -132,10 +132,13 @@ placement logic with the new looks**. That is the current implementation in
 
 ## Publishing, previews, and validation
 
-- Production: https://udeshvirk.github.io/ludo-pitara/
-- Local Vite preview normally: http://localhost:5173/ludo-pitara/
-- GitHub Pages deploys through `.github/workflows/ci.yml` after a push to `main`.
-  No Sites hosting migration and no local `npm run deploy` command.
+- Production: https://ludopitara.starquill.org/ (moved 28 Nov 2026 from
+  udeshvirk.github.io/ludo-pitara at the user's request, to match Stumpflare).
+  Cloudflare Pages project `ludo-pitara`, Git-connected, builds on push to main.
+  Old GitHub Pages address now only serves a redirect + retiring sw.js
+  (`scripts/build-redirect.mjs`, deployed by CI). Old-origin saves don't carry over.
+- Local Vite preview normally: http://localhost:5173/
+- No local `npm run deploy` command.
 - Published app commits: `750c9cd` (visual/card/dice refresh with original SNL
   placement restored), `4cafce2` (square SNL board on mobile).
 - At this handoff, lint, authoritative `npm run build`, and all 65 tests pass.

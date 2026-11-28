@@ -31,3 +31,4 @@ Screenshot*.png
 # itch.io upload build (npm run build:itch)
 dist-itch
 ludo-pitara-itch.zip
+dist-redirect

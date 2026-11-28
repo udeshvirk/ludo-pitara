@@ -6,8 +6,8 @@ the first time, then dip into individual sections later.
 
 ## What this is
 
-A React + TypeScript PWA hosted on GitHub Pages
-(`udeshvirk.github.io/ludo-pitara`). Two games — Ludo (4 colours, 4 tokens
+A React + TypeScript PWA hosted on Cloudflare Pages
+(`ludopitara.starquill.org`). Two games — Ludo (4 colours, 4 tokens
 each) and Snakes & Ladders (single token, 1–100 board) — plus a
 standalone Dice mode (a physical-dice replacement). Single-device
 play (pass-and-play) with optional CPU opponents. No server, no
@@ -491,11 +491,14 @@ npm test           # vitest run
 npm run lint       # eslint .
 ```
 
-`homepage` in `package.json` and `base` in `vite.config.ts` keep paths
-consistent with the GitHub Pages subpath. Deploys go through CI only
-(`.github/workflows/ci.yml`): every PR and push to `main` runs lint,
-test and build, and only a push to `main` deploys to GitHub Pages.
-There's no local `deploy` script. The Husky pre-commit hook runs
+The site is served from the domain root (`base: '/'`). Cloudflare Pages
+(project `ludo-pitara`, connected to this repo) builds and deploys every
+push to `main` with `npm run build` → `dist/`, Node from `.nvmrc`.
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, test and build on
+every PR and push; on `main` it also deploys `scripts/build-redirect.mjs`
+to GitHub Pages, which sends the old `udeshvirk.github.io/ludo-pitara`
+address (and old installed copies, via a retiring `sw.js`) to the new
+domain. There's no local `deploy` script. The Husky pre-commit hook runs
 `lint-staged` (eslint --fix) and `npm test`.
 
 ## Common change recipes

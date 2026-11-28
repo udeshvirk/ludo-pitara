@@ -2,8 +2,8 @@
 
 **Free Ludo, Snakes & Ladders and Dice for your phone. No ads, no sign-up, and it plays offline.**
 
-▶️ **Play now:** https://udeshvirk.github.io/ludo-pitara
-📲 **How to install it on your phone:** https://udeshvirk.github.io/ludo-pitara/#/install
+▶️ **Play now:** https://ludopitara.starquill.org
+📲 **How to install it on your phone:** https://ludopitara.starquill.org/#/install
 
 <p align="center">
   <img src="public/screenshots/ludo.png" width="220" alt="Ludo game in progress" />
@@ -38,7 +38,7 @@ Ludo Pitara is a web app (PWA). You install it from the browser, with no app
 store needed. Once installed it gets its own icon, opens full screen, and
 works without internet.
 
-**[Open the step-by-step install guide →](https://udeshvirk.github.io/ludo-pitara/#/install)**
+**[Open the step-by-step install guide →](https://ludopitara.starquill.org/#/install)**
 It detects your phone and browser and shows the right steps. Quick version:
 
 | Device | Steps |
@@ -69,8 +69,9 @@ npm run lint
 npm run build    # type-check + production build → dist/
 ```
 
-Every push to `main` is linted, tested, built and deployed to GitHub Pages by
-CI (`.github/workflows/ci.yml`).
+Every push to `main` is built and deployed by Cloudflare Pages to
+ludopitara.starquill.org. CI (`.github/workflows/ci.yml`) lints, tests and builds
+every push and PR, and keeps the old GitHub Pages address redirecting there.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for a tour of the code.
 

@@ -10,8 +10,8 @@ validation limits. Update it when those decisions change.
 
 ## What this is
 
-Ludo Pitara — a React 19 + TypeScript + Vite PWA hosted on GitHub Pages
-(`udeshvirk.github.io/ludo-pitara`). Two single-device games: Ludo and
+Ludo Pitara — a React 19 + TypeScript + Vite PWA hosted on Cloudflare Pages
+(`ludopitara.starquill.org`, served from the domain root). Two single-device games: Ludo and
 Snakes & Ladders, with optional CPU opponents, plus standalone Dice mode. No backend, no runtime
 network calls — sounds are synthesised in WebAudio so the app is fully
 offline once installed.
@@ -45,8 +45,10 @@ is stricter and catches `noUnusedLocals` / unused imports that
 Pre-commit hook (`.husky/pre-commit`) runs `lint-staged` (eslint --fix
 on staged `.ts/.tsx`) and `npm test`. The CI workflow
 (`.github/workflows/`) runs lint + test + build on every PR and pushes
-to main, and only deploys to GitHub Pages on push to main (not from PRs
-or `npm run deploy` — there is no `deploy` script anymore).
+to main. Cloudflare Pages (Git-connected, project `ludo-pitara`) builds
+and deploys the game on every push to main. On main, CI also deploys
+`scripts/build-redirect.mjs` to GitHub Pages so the old
+`udeshvirk.github.io/ludo-pitara` address redirects. There is no `deploy` script.
 
 ## Architecture
 

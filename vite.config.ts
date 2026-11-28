@@ -7,7 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 // it from its own CDN folder) and no service worker (it can't install from
 // itch's iframe). See scripts/build-itch.mjs.
 export default defineConfig(({ mode }) => ({
-  base: mode === 'itch' ? './' : '/ludo-pitara/',
+  base: mode === 'itch' ? './' : '/',
   plugins: [
     react(),
     tailwindcss(),
@@ -19,8 +19,8 @@ export default defineConfig(({ mode }) => ({
         name: 'Ludo Pitara',
         short_name: 'Ludo Pitara',
         description: 'Free Ludo, Snakes & Ladders and Dice. No ads, plays offline.',
-        start_url: '/ludo-pitara/',
-        scope: '/ludo-pitara/',
+        start_url: '/',
+        scope: '/',
         display: 'standalone',
         // Allow installed PWAs to rotate freely — wide layout handles
         // landscape on iPad, tablet/phone layouts handle portrait.

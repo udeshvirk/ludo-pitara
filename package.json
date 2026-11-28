@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "homepage": "https://udeshvirk.github.io/ludo-pitara",
+  "homepage": "https://ludopitara.starquill.org",
   "scripts": {
     "dev": "vite",
     "icons": "node scripts/gen-icons.mjs",

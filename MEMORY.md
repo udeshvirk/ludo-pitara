@@ -185,3 +185,18 @@ Keep durable preferences here, technical behaviour in `ARCHITECTURE.md`, and
 short startup guidance in `AGENTS.md`/`CLAUDE.md`. Update conflicting old notes
 when decisions change. Repository files are shared project memory, not a claim
 that every agent's private or account-wide memory was changed.
+
+## Android (Google Play, TWA)
+
+- Package `org.starquill.ludopitara`, built with PWABuilder (Bubblewrap) on
+  28 Nov 2026, version 1.0.0.0 / code 1. Package, upload key and passwords
+  live OUTSIDE the repo in `~/ludo-pitara-android/v1/` (user must back up
+  `signing.keystore` + `signing-key-info.txt`; never commit them).
+- `public/.well-known/assetlinks.json` holds the upload-key fingerprint;
+  Google's assetlinks checker returned linked=true. After the first upload
+  with Play App Signing, ADD Google's app-signing SHA-256 to that file too.
+- Play Console: personal account "Starquill" (id 6288043413843765372),
+  created 28 Nov 2026. Pending user-only steps: ID verification, trader
+  status, Android-device check, phone verification. New personal accounts
+  need a 12-tester / 14-day closed test before production.
+- Privacy policy: https://ludopitara.starquill.org/privacy (Cloudflare drops .html).

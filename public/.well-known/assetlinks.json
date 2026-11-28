@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "org.starquill.ludopitara",
+      "sha256_cert_fingerprints": [
+        "9E:AB:94:FD:73:35:3A:D7:99:E6:A5:9D:85:84:59:77:DE:78:B1:5F:CD:66:84:FC:84:FA:98:D3:3F:4F:68:19"
+      ]
+    }
+  }
+]

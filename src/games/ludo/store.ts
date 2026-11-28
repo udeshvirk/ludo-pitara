@@ -241,6 +241,7 @@ export const useLudoStore = create<LudoStore>((set, get) => ({
       
       // Turn off rolling animation state
       set({ isRolling: false });
+      if (diceValue === 6) haptics.six();
 
       if (diceValue === 6 && currentState.consecutiveSixes >= 2) {
         const nextPlayerIndex = findNextActivePlayer(currentState.currentPlayerIndex, currentState.players);
@@ -387,7 +388,7 @@ export const useLudoStore = create<LudoStore>((set, get) => ({
         pathIndex: outcome.finalIndex,
         state: outcome.finalState,
       };
-      if (outcome.finalState === 'home') playHomeArrival();
+      if (outcome.finalState === 'home') { playHomeArrival(); haptics.home(); }
 
       // Walk has settled — clear the "moving" flag so the next render
       // treats this token as part of its cell's stack again. Subsequent

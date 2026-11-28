@@ -77,6 +77,11 @@ before making non-trivial changes. Highlights worth knowing up front:
   `*.test.ts` files run by Vitest in the `node` environment (no jsdom),
   so only pure modules are unit-tested; verify UI/animation changes in
   the browser. Route pages are in `src/pages/` (routes in `App.tsx`).
+- **Routing** uses a data router (`createHashRouter` in `main.tsx`, with
+  `App`'s own `<Routes>` under a `*` route) so game pages can catch the
+  phone's Back button: `useBackGuard` / `useWakeLock` in
+  `src/lib/useGameGuards.ts` hold Back for the "Leave the game?" prompt and
+  keep the screen on while a game is in progress.
 - **Dice mode** (`/dice`, `src/pages/DiceGame.tsx`) is a standalone
   tap-to-roll die with local component state only — no store, no
   `useFlow`, no persistence. `GameId` in `useFlow` is still just

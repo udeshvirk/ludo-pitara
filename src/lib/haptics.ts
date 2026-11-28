@@ -17,5 +17,8 @@ export const haptics = {
   tap: () => vibrate(8),
   diceRoll: () => vibrate([12, 30, 12, 30, 12]),
   capture: () => vibrate([20, 40, 30]),
+  six: () => vibrate([15, 35, 15, 35, 40]),
+  home: () => vibrate([25, 50, 45]),
+  ladder: () => vibrate([10, 25, 10, 25, 10]),
   win: () => vibrate([30, 60, 30, 60, 60]),
 };

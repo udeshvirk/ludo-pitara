@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PhoneShell from '../components/ui/PhoneShell';
 import Header from '../components/ui/Header';
@@ -10,6 +10,7 @@ import PlayerHalfRow from '../games/ludo/components/PlayerHalfRow';
 import type { Player, PlayerColor } from '../games/ludo/types';
 import WinnerModal from '../components/WinnerModal';
 import ConfirmExitModal from '../components/ConfirmExitModal';
+import { useBackGuard, useWakeLock } from '../lib/useGameGuards';
 import LiveRegion from '../components/ui/LiveRegion';
 import { useFlow } from '../games/flow/store';
 import { pickCpuToken } from '../games/ludo/cpu';
@@ -41,6 +42,9 @@ const LudoGame: React.FC = () => {
   const initGame = useLudoStore(s => s.initGame);
   const resetGame = useLudoStore(s => s.resetGame);
   const [confirmExit, setConfirmExit] = useState(false);
+  const inProgress = gamePhase !== 'setup' && gamePhase !== 'finished';
+  useBackGuard(inProgress, useCallback(() => setConfirmExit(true), []));
+  useWakeLock(inProgress);
 
   // Back behaviour: if a game is in progress, prompt first. Leaving
   // keeps the persisted save intact so the Continue strip on the home
@@ -244,7 +248,7 @@ const LudoGame: React.FC = () => {
       <ConfirmExitModal
         isOpen={confirmExit}
         onCancel={() => setConfirmExit(false)}
-        onConfirm={() => { setConfirmExit(false); navigate('/select'); }}
+        onConfirm={() => { setConfirmExit(false); navigate('/select', { replace: true }); }}
       />
     </PhoneShell>
   );

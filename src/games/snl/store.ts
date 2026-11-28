@@ -236,7 +236,7 @@ export const useSNLStore = create<SNLStore>((set, get) => ({
         set({ lastAction: actionMessage, message: `${currentPlayer.name}: ${actionMessage}` });
 
         if (entityType) {
-          if (entityType === 'ladder') playLadder(); else { playSnake(); haptics.capture(); }
+          if (entityType === 'ladder') { playLadder(); haptics.ladder(); } else { playSnake(); haptics.capture(); }
           // Slide the token along the snake body / up the ladder. The
           // sliding flag pulls the player out of cell rendering so a
           // floating motion.div can animate along the path. Once the

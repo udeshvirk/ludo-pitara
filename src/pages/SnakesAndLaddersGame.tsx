@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PhoneShell from '../components/ui/PhoneShell';
 import Header from '../components/ui/Header';
@@ -8,6 +8,7 @@ import SNLBoard from '../games/snl/components/SNLBoard';
 import SNLPlayerHalfRow from '../games/snl/components/SNLPlayerHalfRow';
 import WinnerModal from '../components/WinnerModal';
 import ConfirmExitModal from '../components/ConfirmExitModal';
+import { useBackGuard, useWakeLock } from '../lib/useGameGuards';
 import LiveRegion from '../components/ui/LiveRegion';
 import { useFlow } from '../games/flow/store';
 import { useLayoutMode } from '../lib/useLayout';
@@ -43,6 +44,9 @@ const SnakesAndLaddersGame: React.FC = () => {
   const initGame = useSNLStore(s => s.initGame);
   const resetGame = useSNLStore(s => s.resetGame);
   const [confirmExit, setConfirmExit] = useState(false);
+  const inProgress = gamePhase !== 'setup' && gamePhase !== 'finished';
+  useBackGuard(inProgress, useCallback(() => setConfirmExit(true), []));
+  useWakeLock(inProgress);
 
   // See LudoGame for the back-confirmation rationale. Leaving without
   // resetGame() preserves the save so the user can resume.
@@ -190,7 +194,7 @@ const SnakesAndLaddersGame: React.FC = () => {
       <ConfirmExitModal
         isOpen={confirmExit}
         onCancel={() => setConfirmExit(false)}
-        onConfirm={() => { setConfirmExit(false); navigate('/select'); }}
+        onConfirm={() => { setConfirmExit(false); navigate('/select', { replace: true }); }}
       />
     </PhoneShell>
   );

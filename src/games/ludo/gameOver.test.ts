@@ -18,6 +18,7 @@ vi.mock('../../lib/sound', () => ({
 vi.mock('../../lib/haptics', () => ({
   haptics: {
     tap: () => {}, diceRoll: () => {}, capture: () => {}, win: () => {},
+    six: () => {}, home: () => {}, ladder: () => {},
   },
   setHapticsEnabled: () => {},
 }));

@@ -63,7 +63,7 @@ export default defineConfig(({ mode }) => ({
         // Marketing images aren't needed to play offline.
         globIgnores: ['og-image*.png', 'screenshots/**', 'privacy.html'],
         // Real pages outside the app: never answer them with the app shell.
-        navigateFallbackDenylist: [/^\/privacy\.html/, /^\/\.well-known\//],
+        navigateFallbackDenylist: [/^\/privacy/, /^\/\.well-known\//],
       },
     }),
   ],

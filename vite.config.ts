@@ -3,12 +3,16 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
-export default defineConfig({
-  base: '/ludo-pitara/',
+// `--mode itch` builds the itch.io upload: relative asset paths (itch serves
+// it from its own CDN folder) and no service worker (it can't install from
+// itch's iframe). See scripts/build-itch.mjs.
+export default defineConfig(({ mode }) => ({
+  base: mode === 'itch' ? './' : '/ludo-pitara/',
   plugins: [
     react(),
     tailwindcss(),
     VitePWA({
+      disable: mode === 'itch',
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
@@ -57,4 +61,4 @@ export default defineConfig({
       },
     }),
   ],
-})
+}))

@@ -28,6 +28,7 @@ shareable links) without worrying about leaking proprietary IP.
 ```bash
 npm run dev                # Vite dev server
 npm run build              # tsc -b && vite build → dist/  (the pre-push gate)
+npm run build:itch         # itch.io upload → ludo-pitara-itch.zip (see itch/README.md)
 npm test                   # vitest run (full suite, ~300 ms)
 npm run test:watch         # vitest watch
 npm test -- src/lib/persist.test.ts   # run a single test file

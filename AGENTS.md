@@ -26,7 +26,7 @@ Ludo Pitara is an offline React 19 + TypeScript PWA with Ludo, Snakes & Ladders,
 
 ## Build, Test, and Development Commands
 
-Use Node.js 22, matching CI, and install dependencies with `npm ci`.
+Use Node.js 24 (see `.nvmrc`, which CI reads; 22.12+ also works), and install dependencies with `npm ci`.
 
 - `npm run dev`: start the Vite development server.
 - `npm run build`: generate icons, type-check with `tsc -b`, and build into `dist/`. Use this as the authoritative type-check.

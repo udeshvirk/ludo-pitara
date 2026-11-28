@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import Btn from './ui/Btn';
 import { useInstallStatus, install } from '../lib/install';
+import { IS_ITCH, SITE_URL } from '../lib/target';
 
 // "Install app" button. Hidden once the app is installed. Where the
 // browser offers a native install prompt we fire it directly; everywhere
@@ -11,15 +12,19 @@ const InstallPrompt: React.FC<{ variant?: 'pill' | 'inline' }> = ({ variant = 'p
   const status = useInstallStatus();
   const navigate = useNavigate();
 
-  if (status.kind === 'installed') return null;
+  if (!IS_ITCH && status.kind === 'installed') return null;
 
+  // On itch.io the app can't be installed from the embed, so send players to
+  // the main site's install guide in a new tab.
   const onClick = async () => {
-    if (status.kind === 'prompt') await install();
+    if (IS_ITCH) window.open(`${SITE_URL}#/install`, '_blank', 'noopener');
+    else if (status.kind === 'prompt') await install();
     else navigate('/install');
   };
+  const label = IS_ITCH ? 'Get the app' : 'Install app';
 
   if (variant === 'inline') {
-    return <Btn variant="ghost" small onClick={onClick}>Install app</Btn>;
+    return <Btn variant="ghost" small onClick={onClick}>{label}</Btn>;
   }
 
   return (
@@ -47,7 +52,7 @@ const InstallPrompt: React.FC<{ variant?: 'pill' | 'inline' }> = ({ variant = 'p
         <path d="M7 10l5 5 5-5" />
         <path d="M5 21h14" />
       </svg>
-      Install app
+      {label}
     </button>
   );
 };

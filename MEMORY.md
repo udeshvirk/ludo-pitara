@@ -156,6 +156,20 @@ placement logic with the new looks**. That is the current implementation in
   precache. Existing chat messages may retain third-party cached previews;
   a freshly shared URL can be needed to force a fresh page scrape.
 
+## itch.io
+
+- Nov 2026: itch.io release prepared (user's choice: free, no forced ads,
+  unlike Poki/CrazyGames). `npm run build:itch` builds with `--mode itch`:
+  relative base, PWA disabled, Install button becomes "Get the app" linking
+  to the site's /#/install (`src/lib/target.ts`). Page copy, settings and
+  cover live in `itch/`. The user creates the itch account and uploads;
+  publish/visibility status is not confirmed here.
+- Same pass: CI on Node 24 via `.nvmrc` (actions checkout/setup-node v7,
+  pages artifact/deploy v5); Vitest 5 and vite-plugin-pwa 2 (needs
+  workbox-build/window as dev deps). Remaining audit item: workbox-build's
+  old glob (moderate, build-time only, no upstream fix). Deferred majors:
+  TypeScript 7, framer-motion 14.
+
 ## Maintaining this memory
 
 Keep durable preferences here, technical behaviour in `ARCHITECTURE.md`, and

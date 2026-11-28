@@ -7,8 +7,9 @@ import './index.css'
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
+import { IS_ITCH } from './lib/target';
 
-if ('serviceWorker' in navigator) {
+if (!IS_ITCH && 'serviceWorker' in navigator) {
   registerSW({ immediate: true });
 }
 createRoot(document.getElementById('root')!).render(

@@ -112,7 +112,9 @@ const SNLCells: React.FC<SNLCellsProps> = ({
           )}
           {cellNum === 100 && <span className="garden-crown" aria-hidden="true">♛</span>}
           {cellNum === 1 && <span className="garden-flag" aria-hidden="true">⚑</span>}
-          <div style={{ position: 'absolute', inset: 0, zIndex: 4 }}>
+          {/* Coins sit above every board mark: numbers and badges (5),
+              snakes and ladders (SVG, 3). */}
+          <div style={{ position: 'absolute', inset: 0, zIndex: 6 }}>
             {/* Residents: stack-layout off their own count so a
                 pass-through walker never resizes them. */}
             {residents.map(({ player: p }, idx) => {

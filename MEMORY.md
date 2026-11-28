@@ -162,8 +162,14 @@ placement logic with the new looks**. That is the current implementation in
   unlike Poki/CrazyGames). `npm run build:itch` builds with `--mode itch`:
   relative base, PWA disabled, Install button becomes "Get the app" linking
   to the site's /#/install (`src/lib/target.ts`). Page copy, settings and
-  cover live in `itch/`. The user creates the itch account and uploads;
-  publish/visibility status is not confirmed here.
+  cover live in `itch/`.
+- PUBLISHED 28 Nov 2026 (Public, user's choice) at
+  https://starquill.itch.io/ludo-pitara (account "starquill", project id
+  5463545). No payments, comments on, AI disclosure = Yes (user confirmed),
+  embed 960×640, mobile friendly, autostart, fullscreen button, genre Strategy.
+  Metadata: players 1–4 (bots fill seats), Local multiplayer.
+  To update: `npm run build:itch`, then upload the new zip on the itch edit page
+  and tick "played in the browser" (delete the old upload).
 - Same pass: CI on Node 24 via `.nvmrc` (actions checkout/setup-node v7,
   pages artifact/deploy v5); Vitest 5 and vite-plugin-pwa 2 (needs
   workbox-build/window as dev deps). Remaining audit item: workbox-build's

@@ -1,5 +1,7 @@
 # itch.io release
 
+Live: https://starquill.itch.io/ludo-pitara
+
 The itch.io page embeds the same game as the website, built for itch:
 relative paths, no service worker, and an "Get the app" button that opens
 the website's install guide in a new tab. Saves and stats on itch are
@@ -30,7 +32,7 @@ node scripts/gen-itch-cover.mjs  # → itch/cover.png, after refreshing public/s
 | Screenshots | `public/screenshots/ludo.png`, `snakes-and-ladders.png`, `game-select.png` |
 | Genre | Strategy |
 | Tags | board-game, ludo, snakes-and-ladders, local-multiplayer, family-friendly, casual, dice, offline, singleplayer |
-| Multiplayer | Local multiplayer (2–4 players) |
+| Multiplayer | Local multiplayer; player count 1–4 (bots fill the other seats) |
 | Input | Mouse, Touchscreen, Keyboard |
 | Accessibility | Respects reduced-motion setting |
 | Language | English |

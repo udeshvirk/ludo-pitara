@@ -201,10 +201,15 @@ that every agent's private or account-wide memory was changed.
   13+ ONLY (user's choice, to avoid Families-policy review); kids' age groups
   may be added later. Store listing done (images generated into
   `~/ludo-pitara-android/store/`). Closed testing - Alpha: 178 countries,
-  release 1.0.0 (code 1). Testers = Google Group
-  ludo-pitara-testers@googlegroups.com (anyone can join; members list
-  private; owner-only posting). Feedback URL = GitHub issues. All 16 changes
-  sent for review 1 Dec 2026. After approval: share the group link + opt-in
-  link https://play.google.com/apps/testing/org.starquill.ludopitara; then
+  release 1.0.0 (code 1). Feedback URL = GitHub issues. Closed test APPROVED
+  and published 1 Dec 2026. Opt-in link
+  https://play.google.com/apps/testing/org.starquill.ludopitara; then
   12+ testers for 14 days before applying for production.
+- Testers: shared group starquill-testers@googlegroups.com (one group for all
+  Starquill games; anyone can join). Swap from ludo-pitara-testers sent for
+  review 1 Dec 2026. Once approved, delete ludo-pitara-testers (its members
+  are already in starquill-testers).
+- Stumpflare (cricket, repo `cricket-rush`) uses the same Play account: app
+  `org.starquill.stumpflare`, closed test sent for review 1 Dec 2026. Its
+  Play notes live in that repo's AGENT_MEMORY.md.
 - Privacy policy: https://ludopitara.starquill.org/privacy (Cloudflare drops .html).

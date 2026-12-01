@@ -6,6 +6,7 @@ import Btn from '../components/ui/Btn';
 import Section from '../components/ui/Section';
 import OptionTile from '../components/ui/OptionTile';
 import { useSettings } from '../games/settings/store';
+import { SITE_URL } from '../lib/target';
 
 const SettingsPage: React.FC = () => {
   const navigate = useNavigate();
@@ -38,6 +39,15 @@ const SettingsPage: React.FC = () => {
         <div style={{ textAlign: 'center', color: 'var(--ink-faint)', fontFamily: 'var(--font-ui)', fontSize: 11, letterSpacing: 1.4, textTransform: 'uppercase', marginTop: 6 }}>
           Ludo Pitara v1.0 · made offline
         </div>
+        {/* Google Play requires the privacy policy to be reachable from inside the app. */}
+        <a
+          href={`${SITE_URL}privacy`}
+          target="_blank"
+          rel="noopener noreferrer"
+          style={{ alignSelf: 'center', color: 'var(--ink-faint)', fontFamily: 'var(--font-ui)', fontSize: 12, textDecoration: 'underline', marginTop: -10 }}
+        >
+          Privacy policy
+        </a>
       </div>
     </PhoneShell>
   );

@@ -7,7 +7,8 @@
       "namespace": "android_app",
       "package_name": "org.starquill.ludopitara",
       "sha256_cert_fingerprints": [
-        "9E:AB:94:FD:73:35:3A:D7:99:E6:A5:9D:85:84:59:77:DE:78:B1:5F:CD:66:84:FC:84:FA:98:D3:3F:4F:68:19"
+        "9E:AB:94:FD:73:35:3A:D7:99:E6:A5:9D:85:84:59:77:DE:78:B1:5F:CD:66:84:FC:84:FA:98:D3:3F:4F:68:19",
+        "23:B7:F5:02:2C:09:A6:A9:14:1D:8F:7F:E2:33:BC:16:0C:0A:91:FD:29:25:A7:1D:70:9D:3B:5E:CC:9D:29:98"
       ]
     }
   }

@@ -192,11 +192,15 @@ that every agent's private or account-wide memory was changed.
   28 Nov 2026, version 1.0.0.0 / code 1. Package, upload key and passwords
   live OUTSIDE the repo in `~/ludo-pitara-android/v1/` (user must back up
   `signing.keystore` + `signing-key-info.txt`; never commit them).
-- `public/.well-known/assetlinks.json` holds the upload-key fingerprint;
-  Google's assetlinks checker returned linked=true. After the first upload
-  with Play App Signing, ADD Google's app-signing SHA-256 to that file too.
+- `public/.well-known/assetlinks.json` holds the upload-key fingerprint
+  (9E:AB:…) AND Google's Play App Signing key (23:B7:…), added 1 Dec 2026.
 - Play Console: personal account "Starquill" (id 6288043413843765372),
-  created 28 Nov 2026. Pending user-only steps: ID verification, trader
-  status, Android-device check, phone verification. New personal accounts
-  need a 12-tester / 14-day closed test before production.
+  verified. App "Ludo Pitara" created 1 Dec 2026 (app id 4975449704931431932):
+  Game / Board / Free; all App content declarations done (no ads, no data
+  collected, no sign-in, content rating Everyone/PEGI 3). Target audience is
+  13+ ONLY (user's choice, to avoid Families-policy review); kids' age groups
+  may be added later. Store listing done (images generated into
+  `~/ludo-pitara-android/store/`). Closed testing - Alpha: 178 countries,
+  release 1.0.0 (code 1) saved as draft. Still needed: a tester email list
+  (12+ testers, 14 days) then send for review in Publishing overview.
 - Privacy policy: https://ludopitara.starquill.org/privacy (Cloudflare drops .html).
